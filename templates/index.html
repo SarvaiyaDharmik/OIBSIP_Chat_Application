@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OIBSIP Chat App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+
+<body>
+
+<!-- Theme Button -->
+
+<div class="theme-toggle">
+    <button id="theme-btn">🌙</button>
+</div>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>💬 OIBSIP Chat</h2>
+
+        <!-- New Chat -->
+
+        <button id="new-chat-btn" class="new-chat-btn">
+            + New Chat
+        </button>
+
+        <!-- Chat History -->
+
+        <div class="chat-history" id="chat-history"></div>
+
+        <!-- Online Users -->
+
+        <div class="online-box">
+            🟢 Online Users
+            <p id="online-count">1</p>
+        </div>
+
+        <!-- Features -->
+
+        <div class="tips">
+            <p>✨ Real-Time Chat</p>
+            <p>📷 Image Upload</p>
+            <p>😄 Emoji Support</p>
+            <p>🌙 Dark/Light Mode</p>
+            <p>⚡ Typing Status</p>
+        </div>
+
+    </div>
+
+    <!-- Chat Area -->
+
+    <div class="chat-area">
+
+        <!-- Header -->
+
+        <div class="chat-header">
+            Real-Time Messaging App
+        </div>
+
+        <!-- Username -->
+
+        <input type="text" id="username" placeholder="Enter your name">
+
+        <!-- Chat Box -->
+
+        <div id="chat-box"></div>
+
+        <!-- Typing Status -->
+
+        <div id="typing-status"></div>
+
+        <!-- Bottom Area -->
+
+        <div class="bottom-area">
+
+            <!-- Emoji Button -->
+
+            <button id="emoji-btn">😊</button>
+
+            <!-- Emoji Picker -->
+
+            <div id="emoji-picker" class="emoji-picker">
+
+                <span onclick="addEmoji('😀')">😀</span>
+                <span onclick="addEmoji('😂')">😂</span>
+                <span onclick="addEmoji('😍')">😍</span>
+                <span onclick="addEmoji('😎')">😎</span>
+                <span onclick="addEmoji('🔥')">🔥</span>
+                <span onclick="addEmoji('❤️')">❤️</span>
+                <span onclick="addEmoji('👍')">👍</span>
+                <span onclick="addEmoji('🎉')">🎉</span>
+
+            </div>
+
+            <!-- Image Upload -->
+
+            <input type="file" id="image-input" accept="image/*">
+
+            <!-- Message -->
+
+            <input type="text" id="message" placeholder="Type message...">
+
+            <!-- Send -->
+
+            <button onclick="sendMessage()">Send</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
